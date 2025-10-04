@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz - Tipo de Pele</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f3f3f3;
+      border-radius: 8px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question p {
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Quiz: Descubra o seu Tipo de Pele</h2>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <p>1. Após o banho, como sua pele costuma reagir?</p>
+      <label><input type="radio" name="q1" value="A"> Fica áspera, repuxando ou esbranquiçada</label><br>
+      <label><input type="radio" name="q1" value="B"> Permanece macia e confortável</label><br>
+      <label><input type="radio" name="q1" value="C"> Fica com brilho e oleosidade em algumas regiões</label><br>
+      <label><input type="radio" name="q1" value="D"> Algumas partes ficam secas e outras oleosas</label><br>
+      <label><input type="radio" name="q1" value="E"> Arde, coça ou fica vermelha com facilidade</label>
+    </div>
+
+    <div class="question">
+      <p>2. Se você passar o dia sem usar hidratante, o que acontece?</p>
+      <label><input type="radio" name="q2" value="A"> A pele craquela ou começa a coçar</label><br>
+      <label><input type="radio" name="q2" value="B"> Fica normal, sem desconforto</label><br>
+      <label><input type="radio" name="q2" value="C"> A oleosidade aumenta ao longo do dia</label><br>
+      <label><input type="radio" name="q2" value="D"> Algumas áreas precisam de hidratante, outras não</label><br>
+      <label><input type="radio" name="q2" value="E"> A pele demonstra sinais de sensibilidade ou irritação</label>
+    </div>
+
+    <div class="question">
+      <p>3. Como sua pele reage a sabonetes comuns?</p>
+      <label><input type="radio" name="q3" value="A"> Fica seca e desconfortável</label><br>
+      <label><input type="radio" name="q3" value="B"> Permanece equilibrada</label><br>
+      <label><input type="radio" name="q3" value="C"> Aumenta o brilho ou surgem espinhas</label><br>
+      <label><input type="radio" name="q3" value="D"> Em algumas partes funciona, em outras não</label><br>
+      <label><input type="radio" name="q3" value="E"> Irrita facilmente — vermelhidão, coceira ou descamação</label>
+    </div>
+
+    <div class="question">
+      <p>4. Qual é o toque da sua pele durante o dia?</p>
+      <label><input type="radio" name="q4" value="A"> Áspero, seco ou com escamas finas</label><br>
+      <label><input type="radio" name="q4" value="B"> Suave e uniforme</label><br>
+      <label><input type="radio" name="q4" value="C"> Escorregadio ou oleoso em algumas regiões</label><br>
+      <label><input type="radio" name="q4" value="D"> Varia muito: oleosa nas costas, seca nos braços</label><br>
+      <label><input type="radio" name="q4" value="E"> Fino, delicado ou com ardência</label>
+    </div>
+
+    <div class="question">
+      <p>5. Com qual dessas afirmações sobre sua alimentação você mais se identifica?</p>
+      <label><input type="radio" name="q5" value="A"> Consumo poucos alimentos ricos em gordura ou água</label><br>
+      <label><input type="radio" name="q5" value="B"> Minha alimentação é equilibrada</label><br>
+      <label><input type="radio" name="q5" value="C"> Consumo muita fritura, doce ou laticínio</label><br>
+      <label><input type="radio" name="q5" value="D"> Tenho alimentação irregular</label><br>
+      <label><input type="radio" name="q5" value="E"> Evito alimentos inflamatórios (glúten, leite, açúcar)</label>
+    </div>
+
+    <div class="question">
+      <p>6. Você percebe mudanças na pele ao consumir certos alimentos?</p>
+      <label><input type="radio" name="q6" value="A"> Sim, quando como mal, minha pele seca</label><br>
+      <label><input type="radio" name="q6" value="B"> Não noto diferença</label><br>
+      <label><input type="radio" name="q6" value="C"> Sim, alimentos gordurosos aumentam oleosidade</label><br>
+      <label><input type="radio" name="q6" value="D"> Depende do alimento e da região</label><br>
+      <label><input type="radio" name="q6" value="E"> Sim, alguns alimentos causam irritação ou vermelhidão</label>
+    </div>
+
+    <button type="button" onclick="calcularResultado()">Ver Resultado</button>
+
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calcularResultado() {
+      const respostas = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+      const contagem = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+      for (let q of respostas) {
+        const opcao = document.querySelector(`input[name="${q}"]:checked`);
+        if (opcao) {
+          contagem[opcao.value]++;
+        } else {
+          alert("Por favor, responda todas as perguntas.");
+          return;
+        }
+      }
+
+      // Descobre qual letra tem mais respostas
+      const tipoMaisFrequente = Object.keys(contagem).reduce((a, b) => contagem[a] > contagem[b] ? a : b);
+
+      // Define o tipo de pele com base na letra dominante
+      let resultado = "";
+      switch(tipoMaisFrequente) {
+        case 'A':
+          resultado = "<strong>Pele Seca</strong><br>Sua pele precisa de hidratação intensa. Recomendamos sabonetes com manteigas e óleos vegetais.";
+          break;
+        case 'B':
+          resultado = "<strong>Pele Normal</strong><br>Equilibrada e saudável. Use sabonetes suaves com extratos naturais.";
+          break;
+        case 'C':
+          resultado = "<strong>Pele Oleosa</strong><br>Recomenda-se sabonetes que controlem a oleosidade sem agredir, como os com carvão ativado.";
+          break;
+        case 'D':
+          resultado = "<strong>Pele Mista</strong><br>Uma combinação de áreas oleosas e secas. Prefira sabonetes equilibrantes.";
+          break;
+        case 'E':
+          resultado = "<strong>Pele Sensível</strong><br>Evite fragrâncias fortes. Use sabonetes hipoalergênicos com ingredientes calmantes.";
+          break;
+      }
+
+      document.getElementById("result").innerHTML = `<h3>Resultado:</h3><p>${resultado}</p>`;
+    }
+  </script>
+
+</body>
+</html>
